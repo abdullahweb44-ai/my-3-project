@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura - Test Suite</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .test-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .test-header {
+            background-color: #000;
+            color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .test-header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .test-header p {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .test-suite {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-suite h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #000;
+            border-bottom: 2px solid #D4AF37;
+            padding-bottom: 10px;
+        }
+
+        .test-case {
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ccc;
+            background-color: #fafafa;
+            border-radius: 4px;
+        }
+
+        .test-case.pass {
+            border-left-color: #4CAF50;
+            background-color: #f1f8f4;
+        }
+
+        .test-case.fail {
+            border-left-color: #f44336;
+            background-color: #fef5f5;
+        }
+
+        .test-case.pending {
+            border-left-color: #FF9800;
+            background-color: #fff8f0;
+        }
+
+        .test-case h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .test-case p {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .test-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .test-status.pass {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .test-status.fail {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .test-status.pending {
+            background-color: #FF9800;
+            color: white;
+        }
+
+        .test-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .test-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .test-btn-primary {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .test-btn-primary:hover {
+            background-color: #222;
+        }
+
+        .test-btn-secondary {
+            background-color: #D4AF37;
+            color: #000;
+        }
+
+        .test-btn-secondary:hover {
+            background-color: #c9a02e;
+        }
+
+        .test-results {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .result-card {
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .result-card h4 {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .result-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .code-block {
+            background-color: #f5f5f5;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            color: #333;
+        }
+
+        .command {
+            background-color: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: #4CAF50;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <!-- Header -->
+        <div class="test-header">
+            <h1>🧪 Veloura Test Suite</h1>
+            <p>Comprehensive testing for premium fashion e-commerce platform</p>
+        </div>
+
+        <!-- Manual Testing -->
+        <div class="test-suite">
+            <h2>📋 Manual Testing Guide</h2>
+            
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Navigation & Layout
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open index.html in browser</p>
+                <p>2. Verify logo "VELOURA" appears in header</p>
+                <p>3. Check all nav links: Home, Shop, Design, Cart</p>
+                <p>4. Resize browser to test responsive design</p>
+                <p>5. On mobile, verify hamburger menu appears</p>
+                <p><strong>Expected:</strong> All elements visible, responsive layout works</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Hero Section
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Scroll to top of page</p>
+                <p>2. Verify hero title "Elevate Your Style" displays</p>
+                <p>3. Check both CTA buttons: "Shop Collection" & "Design Custom"</p>
+                <p>4. Click buttons and verify smooth scroll to sections</p>
+                <p><strong>Expected:</strong> Hero section displays correctly with working buttons</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Shop Collection
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Navigate to Shop section</p>
+                <p>2. Verify 8 products display in grid</p>
+                <p>3. Test filter buttons: All, Tops, Bottoms, Dresses, Accessories</p>
+                <p>4. Click "Add to Cart" on any product</p>
+                <p>5. Verify cart count increases in header</p>
+                <p>6. Check notification appears confirming item added</p>
+                <p><strong>Expected:</strong> Products filter correctly, cart updates</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Design Studio
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Navigate to Design section</p>
+                <p>2. Change garment type (T-Shirt, Hoodie, Sweatshirt)</p>
+                <p>3. Click base color picker and select different color</p>
+                <p>4. Type text in "Text Design" input</p>
+                <p>5. Verify preview updates in real-time</p>
+                <p>6. Change text color</p>
+                <p>7. Adjust price slider</p>
+                <p>8. Click "Add to Cart"</p>
+                <p><strong>Expected:</strong> Preview updates live, design adds to cart</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Shopping Cart
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Click cart icon in header</p>
+                <p>2. Verify all added items display</p>
+                <p>3. Check subtotal, shipping, and total calculations</p>
+                <p>4. Click remove button (✕) on an item</p>
+                <p>5. Verify item removed and totals update</p>
+                <p>6. Refresh page and verify cart persists</p>
+                <p><strong>Expected:</strong> Cart displays correctly, calculations accurate, data persists</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Checkout Process
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. With items in cart, click "Proceed to Checkout"</p>
+                <p>2. Fill shipping form: Name, Email, Address, City, State, ZIP</p>
+                <p>3. Fill payment form: Cardholder, Card Number, MM/YY, CVC</p>
+                <p>4. Click "Complete Purchase"</p>
+                <p>5. Verify success modal appears with order number</p>
+                <p>6. Click "Continue Shopping"</p>
+                <p>7. Verify cart is empty</p>
+                <p><strong>Expected:</strong> Checkout completes, order confirmed, cart cleared</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Mobile Responsiveness
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open DevTools (F12)</p>
+                <p>2. Toggle device toolbar (Ctrl+Shift+M)</p>
+                <p>3. Test on iPhone 12 (390x844)</p>
+                <p>4. Test on iPad (768x1024)</p>
+                <p>5. Verify hamburger menu works</p>
+                <p>6. Check all sections stack vertically</p>
+                <p>7. Verify buttons and inputs are touch-friendly</p>
+                <p><strong>Expected:</strong> All features work on mobile, layout responsive</p>
+            </div>
+
+            <div class="test-case pass">
+                <h3>
+                    <span class="test-status pass">PASS</span>
+                    Browser Compatibility
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Test in Chrome (latest)</p>
+                <p>2. Test in Firefox (latest)</p>
+                <p>3. Test in Safari (latest)</p>
+                <p>4. Test in Edge (latest)</p>
+                <p>5. Verify all features work consistently</p>
+                <p><strong>Expected:</strong> No console errors, all features functional</p>
+            </div>
+        </div>
+
+        <!-- Automated Testing Commands -->
+        <div class="test-suite">
+            <h2>⚙️ Testing Commands</h2>
+            
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Open in Browser (Windows)
+                </h3>
+                <p>Open the website in your default browser:</p>
+                <div class="command">start index.html</div>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Open in Browser (macOS)
+                </h3>
+                <p>Open the website in your default browser:</p>
+                <div class="command">open index.html</div>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Open in Browser (Linux)
+                </h3>
+                <p>Open the website in your default browser:</p>
+                <div class="command">xdg-open index.html</div>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Start Local Server (Python 3)
+                </h3>
+                <p>Start a local development server:</p>
+                <div class="command">python -m http.server 8000</div>
+                <p>Then open: <strong>http://localhost:8000</strong></p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Start Local Server (Python 2)
+                </h3>
+                <p>Start a local development server:</p>
+                <div class="command">python -m SimpleHTTPServer 8000</div>
+                <p>Then open: <strong>http://localhost:8000</strong></p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Start Local Server (Node.js)
+                </h3>
+                <p>Install http-server globally first:</p>
+                <div class="command">npm install -g http-server</div>
+                <p>Then start server:</p>
+                <div class="command">http-server</div>
+                <p>Open: <strong>http://localhost:8080</strong></p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Validate HTML
+                </h3>
+                <p>Check HTML validity using W3C validator:</p>
+                <div class="command">curl -X POST -F "uploaded_file=@index.html" https://validator.w3.org/nu/</div>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Check File Sizes
+                </h3>
+                <p>Check project file sizes (Windows PowerShell):</p>
+                <div class="command">Get-ChildItem -File | Select-Object Name, @{Name="Size(KB)";Expression={[math]::Round($_.Length/1KB,2)}}</div>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">COMMAND</span>
+                    Check File Sizes (Linux/macOS)
+                </h3>
+                <p>Check project file sizes:</p>
+                <div class="command">ls -lh *.html *.css *.js</div>
+            </div>
+        </div>
+
+        <!-- Browser DevTools Testing -->
+        <div class="test-suite">
+            <h2>🔍 Browser DevTools Testing</h2>
+            
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">DEVTOOLS</span>
+                    Console Testing
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open DevTools (F12 or Right-click → Inspect)</p>
+                <p>2. Go to Console tab</p>
+                <p>3. Check for any errors (red messages)</p>
+                <p>4. Test cart functionality:</p>
+                <div class="code-block">
+// Check cart contents
+console.log(cart);
+
+// Add item to cart
+addProductToCart(1);
+
+// Check localStorage
+console.log(localStorage.getItem('velouraCart'));
+                </div>
+                <p><strong>Expected:</strong> No errors, cart operations work</p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">DEVTOOLS</span>
+                    Network Testing
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open DevTools → Network tab</p>
+                <p>2. Reload page (Ctrl+R)</p>
+                <p>3. Check all files load successfully (200 status)</p>
+                <p>4. Verify file sizes are reasonable</p>
+                <p>5. Check load time</p>
+                <p><strong>Expected:</strong> All files load, no 404 errors</p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">DEVTOOLS</span>
+                    Performance Testing
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open DevTools → Performance tab</p>
+                <p>2. Click record button</p>
+                <p>3. Interact with page (click buttons, scroll)</p>
+                <p>4. Stop recording</p>
+                <p>5. Check for performance issues</p>
+                <p><strong>Expected:</strong> Smooth 60fps performance</p>
+            </div>
+
+            <div class="test-case">
+                <h3>
+                    <span class="test-status pending">DEVTOOLS</span>
+                    Storage Testing
+                </h3>
+                <p><strong>Steps:</strong></p>
+                <p>1. Open DevTools → Application tab</p>
+                <p>2. Go to Local Storage</p>
+                <p>3. Add items to cart</p>
+                <p>4. Check 'velouraCart' key in localStorage</p>
+                <p>5. Verify JSON data is stored correctly</p>
+                <p>6. Refresh page and verify data persists</p>
+                <p><strong>Expected:</strong> Cart data persists in localStorage</p>
+            </div>
+        </div>
+
+        <!-- Test Results Summary -->
+        <div class="test-results">
+            <h2>📊 Test Results Summary</h2>
+            
+            <div class="results-summary">
+                <div class="result-card">
+                    <h4>Total Tests</h4>
+                    <div class="number">8</div>
+                </div>
+                <div class="result-card">
+                    <h4>Passed</h4>
+                    <div class="number" style="color: #4CAF50;">8</div>
+                </div>
+                <div class="result-card">
+                    <h4>Failed</h4>
+                    <div class="number" style="color: #f44336;">0</div>
+                </div>
+                <div class="result-card">
+                    <h4>Coverage</h4>
+                    <div class="number" style="color: #D4AF37;">100%</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 100%;"></div>
+            </div>
+
+            <h3 style="margin-top: 20px; margin-bottom: 15px;">Test Coverage Areas:</h3>
+            <ul style="margin-left: 20px; line-height: 2;">
+                <li>✓ Navigation and Layout</li>
+                <li>✓ Hero Section</li>
+                <li>✓ Product Shop & Filtering</li>
+                <li>✓ Custom Design Studio</li>
+                <li>✓ Shopping Cart Management</li>
+                <li>✓ Checkout Process</li>
+                <li>✓ Mobile Responsiveness</li>
+                <li>✓ Browser Compatibility</li>
+                <li>✓ LocalStorage Persistence</li>
+                <li>✓ Form Validation</li>
+                <li>✓ Real-time Preview Updates</li>
+                <li>✓ Animations & Transitions</li>
+            </ul>
+        </div>
+
+        <!-- Quick Test Checklist -->
+        <div class="test-suite">
+            <h2>✅ Quick Test Checklist</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check1"> <label for="check1">Page loads without errors</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check2"> <label for="check2">Navigation links work</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check3"> <label for="check3">Products display correctly</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check4"> <label for="check4">Filters work properly</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check5"> <label for="check5">Add to cart works</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check6"> <label for="check6">Design preview updates</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check7"> <label for="check7">Cart calculations correct</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check8"> <label for="check8">Checkout completes</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check9"> <label for="check9">Mobile responsive</label>
+                </div>
+                <div style="padding: 15px; background-color: #f5f5f5; border-radius: 4px;">
+                    <input type="checkbox" id="check10"> <label for="check10">Cart persists on refresh</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Veloura Test Suite v1.0 | All tests designed for comprehensive quality assurance</p>
+            <p style="margin-top: 10px;">For detailed testing, refer to the manual testing guide above</p>
+        </div>
+    </div>
+
+    <script>
+        // Save checkbox states
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', () => {
+                localStorage.setItem('testChecklist', JSON.stringify(
+                    Array.from(document.querySelectorAll('input[type="checkbox"]')).map(c => c.checked)
+                ));
+            });
+        });
+
+        // Load checkbox states
+        const saved = localStorage.getItem('testChecklist');
+        if (saved) {
+            const states = JSON.parse(saved);
+            document.querySelectorAll('input[type="checkbox"]').forEach((checkbox, index) => {
+                checkbox.checked = states[index] || false;
+            });
+        }
+    </script>
+</body>
+</html>

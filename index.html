@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veloura - Premium Fashion Design</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">VELOURA</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#shop" class="nav-link">Shop</a></li>
+                <li><a href="#design" class="nav-link">Design</a></li>
+                <li><a href="#cart" class="nav-link cart-link">
+                    <span class="cart-icon">🛍️</span>
+                    <span class="cart-count">0</span>
+                </a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Elevate Your <span>Style</span></h1>
+            <p>Curated premium fashion meets personalized design. Discover luxury that reflects your unique identity.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('shop')">Shop Collection</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('design')">Design Custom</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-placeholder">Premium Fashion</div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop" class="shop">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <p style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Curated Collection</p>
+                <h2>Shop Collection</h2>
+                <p style="font-size: 16px; color: var(--text-muted); margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">Discover our handpicked selection of premium fashion pieces, each crafted with meticulous attention to detail and quality.</p>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="tops">Tops</button>
+                <button class="filter-btn" data-filter="bottoms">Bottoms</button>
+                <button class="filter-btn" data-filter="dresses">Dresses</button>
+                <button class="filter-btn" data-filter="accessories">Accessories</button>
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Design Studio Section -->
+    <section id="design" class="design-studio">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <p style="font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px;">Creative Studio</p>
+                <h2>Design Your Own</h2>
+                <p style="font-size: 16px; color: var(--text-muted); margin-top: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">Express your creativity with our intuitive design studio. Customize every detail and bring your vision to life.</p>
+            </div>
+            <div class="design-container">
+                <div class="design-canvas">
+                    <div class="garment-preview" id="garmentPreview">
+                        <div class="garment-base" id="garmentBase">
+                            <div class="garment-text" id="garmentText">Your Design</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="design-controls">
+                    <div class="control-group">
+                        <label>Garment Type</label>
+                        <select id="garmentType">
+                            <option value="tshirt">T-Shirt</option>
+                            <option value="hoodie">Hoodie</option>
+                            <option value="sweatshirt">Sweatshirt</option>
+                            <option value="polo">Polo Shirt</option>
+                            <option value="tank">Tank Top</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Base Color</label>
+                        <div class="color-picker">
+                            <input type="color" id="baseColor" value="#000000">
+                            <span id="colorValue">#000000</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Text Design</label>
+                        <input type="text" id="designText" placeholder="Enter your text" maxlength="30">
+                    </div>
+                    <div class="control-group">
+                        <label>Text Color</label>
+                        <div class="color-picker">
+                            <input type="color" id="textColor" value="#FFFFFF">
+                            <span id="textColorValue">#FFFFFF</span>
+                        </div>
+                    </div>
+                    <div class="control-group">
+                        <label>Price</label>
+                        <input type="number" id="designPrice" value="89.99" min="49.99" step="0.01">
+                    </div>
+                    <button class="btn btn-primary" onclick="addDesignToCart()" style="margin-top: 20px;">Add to Cart - $<span id="priceDisplay">89.99</span></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be displayed here -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="shipping">$10.00</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total:</span>
+                    <span id="total">$10.00</span>
+                </div>
+            </div>
+            <button class="btn btn-primary full-width" onclick="proceedToCheckout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" onclick="closeCheckout()">&times;</button>
+            </div>
+            <form id="checkoutForm" onsubmit="completeCheckout(event)">
+                <div class="form-section">
+                    <h3>Shipping Information</h3>
+                    <div class="form-group">
+                        <input type="text" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Address" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="City" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="State" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="ZIP Code" required>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Payment Information</h3>
+                    <div class="form-group">
+                        <input type="text" placeholder="Cardholder Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Card Number" maxlength="19" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <input type="text" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="CVC" maxlength="3" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary full-width">Complete Purchase</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✓</div>
+            <h2>Order Confirmed!</h2>
+            <p>Thank you for your purchase. Your order has been placed successfully.</p>
+            <p class="order-number">Order #<span id="orderNumber"></span></p>
+            <button class="btn btn-primary" onclick="resetAndClose()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Veloura</h3>
+                    <p>Elevating fashion through premium design and personalized craftsmanship. Every piece tells a story of elegance and individuality.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#shop">Shop Collection</a></li>
+                        <li><a href="#design">Design Custom</a></li>
+                        <li><a href="#home">About Us</a></li>
+                        <li><a href="#home">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Customer Service</h3>
+                    <ul>
+                        <li><a href="#home">Shipping Info</a></li>
+                        <li><a href="#home">Returns & Exchanges</a></li>
+                        <li><a href="#home">Size Guide</a></li>
+                        <li><a href="#home">Care Instructions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <p>Subscribe to our newsletter for exclusive offers and new collections.</p>
+                    <div style="display: flex; gap: 10px; margin-top: 15px;">
+                        <input type="email" placeholder="Your email" style="flex: 1; padding: 10px 12px; border: 2px solid var(--gold); border-radius: 4px; background-color: rgba(255,255,255,0.1); color: white; font-size: 12px;">
+                        <button style="padding: 10px 20px; background: linear-gradient(135deg, var(--gold), var(--rose-gold)); border: none; border-radius: 4px; color: var(--primary-dark); font-weight: 700; cursor: pointer; transition: var(--transition);">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Veloura. All rights reserved. | Premium Fashion Design Platform</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Facebook">f</a>
+                    <a href="#" title="Twitter">𝕏</a>
+                    <a href="#" title="Pinterest">📌</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
